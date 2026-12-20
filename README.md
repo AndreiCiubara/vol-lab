@@ -11,7 +11,10 @@ against the `arch` package or a closed form. They are then compared out of sampl
 years of the S&P 500, with the tests a risk team would use: QLIKE, Diebold-Mariano, the
 model confidence set, Mincer-Zarnowitz, and the Kupiec and Christoffersen VaR backtests.
 
-![S&P 500 volatility forecasts and value-at-risk, 2004-2018](docs/hero.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.svg">
+  <img alt="A sweep through 2004-2018 draws the GJR-GARCH-t volatility forecast against realised volatility and the daily returns against the 1% value-at-risk, marking the 53 breaches; seven models are then ranked by QLIKE loss, with GJR-GARCH-t, log-HAR and HAR in the 90% model confidence set" src="docs/assets/hero-light.svg" width="100%">
+</picture>
 
 ## Results
 
@@ -143,6 +146,7 @@ cd vol-lab
 pip install -e ".[dev]"
 pytest
 python scripts/run_study.py        # rewrites docs/results.md and the figures
+python scripts/render_hero.py      # rewrites the animated figure at the top of this page
 ```
 
 ```python
