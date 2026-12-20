@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vol-lab"
+version = "0.1.0"
+description = "Volatility forecasting from first principles: range estimators, GARCH, GJR and HAR models, with an out-of-sample evaluation and VaR backtests on the S&P 500."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Andrei Vasile Ciubara" }]
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24",
+  "pandas>=2.0",
+  "scipy>=1.10",
+  "arch>=7.0",  # data source and reference implementation in tests; models are written from scratch
+]
+
+[project.optional-dependencies]
+plots = ["matplotlib>=3.7"]
+dev = ["pytest>=7", "ruff==0.17.8", "matplotlib>=3.7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "NPY", "SIM", "RUF"]
+ignore = ["RUF002", "RUF003"]  # Greek letters in docstrings and comments are intended
